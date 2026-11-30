@@ -1,0 +1,606 @@
+/*
+ * EcomPulse design tokens — the ONE place for colours, type, spacing and radii.
+ *
+ * Direction (redesign v2, docs/redesign/README.md): "tiền polymer Việt Nam" — paper ground,
+ * ink text, the cyan of the 500.000đ note as the primary, the magenta of the 50.000đ note as
+ * the single accent, leaf green for increases, orange for decreases.
+ *
+ * Pages never use hex codes: they use the Tailwind utilities generated in @theme below
+ * (bg-surface, bg-surface-2, text-fg, text-muted, border-line, text-up, bg-up-soft,
+ * text-down, text-mismatch, text-warn, text-info, text-note, bg-primary-soft, …).
+ * Charts read the same variables through src/theme/chart.ts (stroke="var(--chart-1)").
+ *
+ * Themes: the Seller / Analyst workspace carries data-theme="light" (default) or "dark".
+ * The first dark block is also the :root default so the legacy screens (landing, classic
+ * dashboard, Internal Finance) keep their dark look; the workspace's own dark theme is
+ * `.ep-app[data-theme='dark']` further down.
+ */
+
+/* Fonts: src/styles/fonts.css (bundled, latin + vietnamese). */
+
+/* ---------- DARK (option; also the default outside the workspace) ---------- */
+:root,
+[data-theme='dark'] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #162033;
+  --border: #243044;
+  --text: #e5e9f0;
+  --text-muted: #9aa4b6;
+
+  --primary: #60a5fa;
+  --primary-soft: #16264a;
+  --primary-contrast: #0b1120;
+  --accent: #fb923c;
+
+  --up: #4ade80;
+  --up-soft: #0f2a1c;
+  --down: #fb923c;
+  --down-soft: #2e1a0c;
+  --mismatch: #f87171;
+  --mismatch-soft: #2d1414;
+  --note: #cbd5e1;
+  --note-soft: #1e293b;
+  --warn: #fbbf24;
+  --warn-soft: #2b2110;
+  --info: #38bdf8;
+  --info-soft: #0c2536;
+
+  /* Channels: fill = areas / bars; line = thin lines, dots, outlines. Never text. */
+  --ch-product-card: #3b82f6;
+  --ch-product-card-line: #60a5fa;
+  --ch-affiliate: #f97316;
+  --ch-affiliate-line: #fb923c;
+  --ch-video: #14b8a6;
+  --ch-video-line: #2dd4bf;
+  --ch-live: #8b5cf6;
+  --ch-live-line: #a78bfa;
+  --ch-ads: #94a3b8;
+
+  --chart-1: #60a5fa;
+  --chart-2: #fb923c;
+  --chart-3: #2dd4bf;
+  --chart-4: #a78bfa;
+  --chart-5: #facc15;
+  --chart-6: #f472b6;
+  --chart-grid: #1f2a3c;
+  --chart-axis: #9aa4b6;
+  --chart-anomaly: #fb923c;
+  --chart-sale-day: #94a3b8;
+  --chart-sale-band: #1a2333;
+  --chart-tooltip-bg: #111827;
+
+  --card-shadow: none;
+  --hover: #1a2436;
+  --overlay: rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- LIGHT (default in the workspace) ---------- */
+[data-theme='light'] {
+  /* Base palette: Giấy · Mực · Xanh 500k · Hồng 50k · Lá · Cam */
+  --bg: #f3f5f4; /* Giấy — page ground */
+  --surface: #ffffff; /* framed blocks: tables, charts, inputs */
+  --surface-2: #f7f9f8; /* table header, secondary cell */
+  --border: #dde3e0;
+  --text: #17221e; /* Mực — 14.9:1 on Giấy */
+  --text-muted: #55625c; /* 6.39:1 on white, 5.83:1 on Giấy */
+
+  --primary: #0b6a85; /* Xanh 500k — 6.15:1 on white */
+  --primary-soft: #e3f1f5; /* --primary on it: 5.32:1 */
+  --primary-contrast: #ffffff;
+  --accent: #a3336f; /* Hồng 50k — the page's one highlight (6.44:1 on white) */
+
+  /* Status: strong text on a soft fill */
+  --up: #1e7a3c; /* Lá — 4.75:1 on --up-soft */
+  --up-soft: #e7f4eb;
+  --down: #c2410c; /* Cam — 4.65:1 on --down-soft; ordinary decreases */
+  --down-soft: #fff0e6;
+  --mismatch: #b91c1c; /* 5.66:1 — only "Dữ liệu không khớp" / "Không hợp lệ" */
+  --mismatch-soft: #fdecec;
+  --note: #475569; /* 6.92:1 — "Lưu ý" */
+  --note-soft: #eef2f1;
+  --warn: #92400e; /* 6.57:1 */
+  --warn-soft: #fef6e0;
+  --info: #0369a1; /* 5.28:1 */
+  --info-soft: #e6f4fb;
+
+  /* Channels (unchanged from v1): fill for areas / bars, line (darker, ≥ 3:1) for lines, dots,
+     outlines and for stacked charts or any chart read through its legend. */
+  --ch-product-card: #2563eb;
+  --ch-product-card-line: #2563eb;
+  --ch-affiliate: #f97316;
+  --ch-affiliate-line: #ea580c;
+  --ch-video: #14b8a6;
+  --ch-video-line: #0d9488;
+  --ch-live: #8b5cf6;
+  --ch-live-line: #7c3aed;
+  --ch-ads: #64748b; /* dashed outline, never a solid fill */
+
+  /* Multi-series palette: Xanh 500k first; blue third so it never sits next to the teal */
+  --chart-1: #0b6a85;
+  --chart-bar: #38bdf8;
+  --chart-bar-secondary: #0369a1;
+  --chart-2: #ea580c;
+  --chart-3: #2563eb;
+  --chart-4: #7c3aed;
+  --chart-5: #ca8a04;
+  --chart-6: #a3336f;
+  --chart-grid: #e8edea;
+  --chart-axis: #55625c;
+  --chart-anomaly: #ea580c;
+  --chart-sale-day: #94a3b8;
+  --chart-sale-band: #eef2f1;
+  --chart-tooltip-bg: #ffffff;
+
+  /* No shadows: blocks are separated by space and hairlines. */
+  --card-shadow: none;
+  --hover: #eef2f0;
+  --overlay: rgba(23, 34, 30, 0.45);
+}
+
+/* Dark workspace palette. The light workspace and legacy pages use their own tokens. */
+.ep-app[data-theme='dark'] {
+  --bg: #080d1f;
+  --navigation: #0c132b;
+  --surface: #111a33;
+  --surface-2: #141e38;
+  --hover: #172241;
+  --border: #273451;
+  --text: #f8fafc;
+  --text-muted: #a7b4cc;
+  --text-tertiary: #8796b3;
+
+  --primary: #13bff2;
+  --primary-soft: #14334b;
+  --primary-contrast: #080d1f;
+  --accent: #a78bfa;
+
+  --up: #34d399;
+  --up-soft: #102c2a;
+  --down: #f87171;
+  --down-soft: #322032;
+  --mismatch: var(--down);
+  --mismatch-soft: var(--down-soft);
+  --note: var(--text-muted);
+  --note-soft: var(--surface-2);
+  --warn: #fbbf24;
+  --warn-soft: #2c281f;
+  --info: #7dd3fc;
+  --info-soft: #11283d;
+
+  --chart-1: var(--primary);
+  --chart-grid: var(--border);
+  --chart-axis: var(--text-muted);
+  --chart-anomaly: var(--warn);
+  --chart-sale-band: var(--surface-2);
+  --chart-tooltip-bg: var(--navigation);
+  --overlay: rgb(3 7 19 / 76%);
+}
+
+/* ---------- Type, spacing, radii (shared by both workspace themes) ---------- */
+.ep-app {
+  /* Be Vietnam Pro for text (made for Vietnamese diacritics); Archivo, narrowed, for figures
+     and headings so large numbers fit a phone column without being cut. */
+  --font-text: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-figure: 'Archivo', 'Be Vietnam Pro', system-ui, sans-serif;
+  --figure-stretch: 78%;
+
+  /* 4px base: 4 · 8 · 12 · 16 · 24 · 32 · 48 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius-panel: 12px; /* framed blocks */
+  --radius-ctl: 8px; /* buttons, chips, inputs */
+}
+
+/* ---------- Tailwind v4: utilities generated from the tokens ---------- */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-muted: var(--text-muted);
+  --color-hover: var(--hover);
+  --color-overlay: var(--overlay);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-contrast: var(--primary-contrast);
+  --color-accent: var(--accent);
+  --color-up: var(--up);
+  --color-up-soft: var(--up-soft);
+  --color-down: var(--down);
+  --color-down-soft: var(--down-soft);
+  --color-mismatch: var(--mismatch);
+  --color-mismatch-soft: var(--mismatch-soft);
+  --color-note: var(--note);
+  --color-note-soft: var(--note-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-ch-product-card: var(--ch-product-card);
+  --color-ch-affiliate: var(--ch-affiliate);
+  --color-ch-video: var(--ch-video);
+  --color-ch-live: var(--ch-live);
+  --color-ch-ads: var(--ch-ads);
+  --font-app: var(--font-text);
+  --font-figure: 'Archivo', 'Be Vietnam Pro', system-ui, sans-serif;
+  --radius-card: var(--radius-panel);
+  --radius-control: var(--radius-ctl);
+  --spacing-gutter: var(--space-4);
+  --spacing-section: var(--space-6);
+  --shadow-card: var(--card-shadow);
+}
+
+/* ---------- Type scale: 13 · 15 · 18 · 24 · 34 · 48 (figures and headings in Archivo) ---------- */
+@utility text-page {
+  font-family: var(--font-figure);
+  font-stretch: var(--figure-stretch);
+  font-size: 34px;
+  line-height: 40px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+@utility text-card-title {
+  font-family: var(--font-figure);
+  font-stretch: 88%;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 650;
+}
+@utility text-kpi {
+  font-family: var(--font-figure);
+  font-stretch: var(--figure-stretch);
+  font-size: 34px;
+  line-height: 40px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+@utility text-figure {
+  font-family: var(--font-figure);
+  font-stretch: var(--figure-stretch);
+  font-size: 48px;
+  line-height: 52px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+@utility text-lead {
+  font-size: 18px;
+  line-height: 30px;
+  font-weight: 450;
+}
+@utility text-body {
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+}
+@utility text-small {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The workspace shell: tokens + app font + page background. */
+.ep-app {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  color-scheme: light;
+}
+.ep-app :focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ep-app *,
+  .ep-app *::before,
+  .ep-app *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+.ep-app[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Workspace dark mode */
+.ep-app[data-theme='dark'] {
+  --font-text: 'Inter', system-ui, sans-serif;
+  --font-figure: var(--font-text);
+  --figure-stretch: normal;
+
+  .text-page {
+    font-size: clamp(1.5rem, 2vw, 1.75rem);
+    line-height: 1.25;
+  }
+
+  .text-lead,
+  .text-body {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .workspace-header,
+  .workspace-nav {
+    background: var(--navigation);
+  }
+
+  .seller-nav button {
+    color: var(--text-muted);
+  }
+
+  .workspace-nav button[aria-current='page'] {
+    background: var(--primary-soft);
+    color: var(--primary);
+    box-shadow: inset 0 -2px var(--primary);
+  }
+
+  .seller-nav button:not([aria-current]):hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+
+  /* Collapsed Analyst navigation uses icons as the control labels. */
+  .seller-nav button > svg,
+  .workspace-nav-item:has(.truncate) > svg,
+  .workspace-header :is(#nav-track-marketplace, #nav-track-internal-finance) > svg,
+  .workspace-filter .lucide-calendar-days,
+  .seller-overview .lucide-wallet,
+  .lucide-lightbulb[aria-hidden='true'],
+  .lucide-upload-cloud,
+  .lucide-circle-play,
+  .lucide-sparkles,
+  .workspace-badge > svg[aria-hidden='true'],
+  .workspace-empty-icon,
+  .overview-alerts :is(.lucide-arrow-right, .lucide-chevron-right),
+  .dolphin-decoration {
+    display: none;
+  }
+
+  .workspace-filter [aria-pressed='true'] {
+    background: var(--primary);
+    color: var(--primary-contrast);
+  }
+
+  .workspace-brief {
+    max-width: none;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid var(--border);
+    border-inline-start: 2px solid var(--primary);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+  }
+
+  .workspace-brief h2 {
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .workspace-brief .text-lead {
+    max-width: 90ch;
+    margin-top: 0.5rem;
+  }
+
+  .seller-overview,
+  .overview-metrics {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .seller-overview > *,
+  .overview-metrics > * {
+    min-width: 0;
+    margin-block: 0;
+  }
+
+  .overview-metrics .workspace-figures {
+    gap: var(--space-4);
+    border: 0;
+    padding: 0;
+  }
+
+  .overview-metrics .workspace-figures > div {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+  }
+
+  .overview-metrics .workspace-figures dt span {
+    white-space: normal;
+  }
+
+  .overview-metrics .workspace-figures .text-kpi {
+    color: var(--text);
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .overview-metrics .workspace-figures > div > dd:nth-child(3) {
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+
+  .overview-metrics .workspace-ledger {
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+  }
+
+  .overview-metrics .workspace-ledger > div {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-content: start;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .overview-metrics .workspace-ledger dt {
+    flex-basis: 100%;
+  }
+
+  .overview-metrics .workspace-ledger dd {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+  }
+
+  .seller-product-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: var(--space-3);
+    border: 0;
+  }
+
+  .seller-product-highlights > li {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    background: var(--surface-2);
+  }
+
+  .seller-product-highlights button {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-2);
+    border-radius: var(--radius-panel);
+    text-align: center;
+  }
+
+  .seller-product-highlights button:disabled {
+    background: transparent;
+  }
+
+  .seller-product-highlights .lucide-trophy {
+    display: none;
+  }
+
+  .product-highlight-name {
+    order: 1;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .product-highlight-value {
+    color: var(--primary);
+    font-family: var(--font-text);
+    font-size: clamp(1.375rem, 2.3vw, 1.875rem);
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .seller-order-status button {
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .seller-order-status .text-kpi {
+    font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+    line-height: 1.25;
+  }
+
+  .seller-order-status [data-status='completed'] button {
+    background: var(--up-soft);
+  }
+
+  .seller-order-status [data-status='completed'] button:hover {
+    background: var(--hover);
+  }
+
+  .seller-order-status [data-status='completed'] .text-kpi,
+  .seller-order-rates > :last-child b {
+    color: var(--up);
+  }
+
+  .seller-order-exits .text-kpi,
+  .seller-order-rates > :not(:last-child) b {
+    color: var(--down);
+  }
+
+  .seller-order-rates {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .overview-charts > div {
+    min-width: 0;
+  }
+
+  .overview-charts > div > section {
+    height: 100%;
+  }
+
+  .overview-alerts li[data-severity] {
+    --alert-border: var(--text-tertiary);
+    border-inline-start: 2px solid var(--alert-border);
+  }
+
+  .overview-alerts li[data-severity='critical'] {
+    --alert-border: var(--down);
+  }
+
+  .overview-alerts li[data-severity='opportunity'] {
+    --alert-border: var(--up);
+  }
+
+  .overview-alerts li[data-severity='warning'] {
+    --alert-border: var(--warn);
+  }
+
+  .overview-alerts li[data-severity] > div:first-child {
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 64rem) {
+  .ep-app[data-theme='dark'] .overview-metrics .workspace-ledger {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .ep-app[data-theme='dark'] .overview-metrics .workspace-ledger > div {
+    border-bottom: 0;
+  }
+
+  .ep-app[data-theme='dark'] .overview-metrics .workspace-ledger > div + div {
+    border-inline-start: 1px solid var(--border);
+  }
+
+  .ep-app[data-theme='dark'] .overview-charts {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .ep-app[data-theme='dark'] .overview-revenue {
+    grid-column: span 8;
+  }
+
+  .ep-app[data-theme='dark'] .overview-alerts {
+    grid-column: span 4;
+  }
+}
+
+@media (max-width: 24rem) {
+  .ep-app[data-theme='dark'] .overview-metrics .workspace-figures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
